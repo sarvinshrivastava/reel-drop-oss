@@ -1,0 +1,13 @@
+{
+ "steps": [
+  {
+   "name": "upload to a disconnected account",
+   "status": 503,
+   "body": {
+    "account": "acct-b",
+    "error": "Instagram account \"acct-b\" is not connected",
+    "hint": "No token found for account \"acct-b\" (vault key reel-drop/REEL_DROP_IG_ACCESS_TOKEN_ACCT_B). Add the token to the secrets manager — it is picked up within ~3600s (or restart the service)."
+   }
+  }
+ ]
+}

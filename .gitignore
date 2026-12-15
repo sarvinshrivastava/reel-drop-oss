@@ -1,0 +1,7 @@
+.env
+data/
+secrets/
+secrets.json
+.*.tmp
+*.mp4
+*.mov

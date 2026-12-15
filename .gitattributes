@@ -1,0 +1,2 @@
+go/internal/app/public/apidocs/swagger-ui-bundle.js linguist-vendored -diff
+go/internal/app/public/apidocs/swagger-ui.css linguist-vendored -diff

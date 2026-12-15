@@ -1,0 +1,59 @@
+{
+ "steps": [
+  {
+   "name": "create agent",
+   "status": 201,
+   "body": {
+    "created_at": "\u003ctime\u003e",
+    "label": "golden-f1",
+    "last_used_at": null,
+    "revoked_at": null,
+    "rotated_at": null,
+    "scopes": [
+     "acct-a"
+    ],
+    "scopes_missing": [],
+    "token": "\u003ctoken\u003e"
+   }
+  },
+  {
+   "name": "list with new token",
+   "status": 200,
+   "body": {
+    "next_cursor": null,
+    "reels": []
+   }
+  },
+  {
+   "name": "rotate",
+   "status": 200,
+   "body": {
+    "created_at": "\u003ctime\u003e",
+    "label": "golden-f1",
+    "last_used_at": "\u003ctime\u003e",
+    "revoked_at": null,
+    "rotated_at": "\u003ctime\u003e",
+    "scopes": [
+     "acct-a"
+    ],
+    "scopes_missing": [],
+    "token": "\u003ctoken\u003e"
+   }
+  },
+  {
+   "name": "list with old token",
+   "status": 401,
+   "body": {
+    "error": "Unauthorized"
+   }
+  },
+  {
+   "name": "list with rotated token",
+   "status": 200,
+   "body": {
+    "next_cursor": null,
+    "reels": []
+   }
+  }
+ ]
+}

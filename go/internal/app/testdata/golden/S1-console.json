@@ -1,0 +1,8 @@
+{
+ "status": 200,
+ "body": "\u003c4310 bytes sha256:e48090691bd6a6dbab284a7981dd23abcb5dac0178a03f8d3182b5c1f29f8f34\u003e",
+ "headers": {
+  "content-security-policy": "default-src 'self'; img-src 'self' data:; object-src 'none'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+  "x-frame-options": "DENY"
+ }
+}

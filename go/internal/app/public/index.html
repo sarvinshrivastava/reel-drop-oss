@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reel Drop</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><text y=%2213%22 font-size=%2213%22>&#127916;</text></svg>">
+</head>
+<body>
+  <header>
+    <h1>Reel Drop</h1>
+    <div class="header-actions">
+      <span id="account-pills-wrap" class="pills-wrap" title="Instagram connection(s)"><span id="account-pill" class="pill pill-muted">…</span></span>
+      <span id="health" class="pill pill-muted">checking…</span>
+      <a class="btn btn-ghost" href="/docs/" target="_blank" rel="noopener noreferrer">API docs</a>
+      <button id="signout-btn" class="btn btn-ghost" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="auth-gate" hidden>
+      <div class="card narrow">
+        <h2>Master token</h2>
+        <p class="muted">Stored in this browser only, and sent as a bearer token. The dashboards (Reels, Insights, <a href="/console/">Console</a>) need the master token; agent tokens are for the API. Once accepted you won't be asked again.</p>
+        <form id="token-form">
+          <input id="token-input" type="password" placeholder="Master token" autocomplete="current-password" required>
+          <button class="btn btn-primary" type="submit">Continue</button>
+        </form>
+        <p id="token-error" class="error" hidden></p>
+      </div>
+    </section>
+
+    <section id="app" hidden>
+      <div class="stats-row">
+        <div class="stat"><div class="stat-num" id="stat-published">–</div><div class="stat-label">published</div></div>
+        <div class="stat"><div class="stat-num" id="stat-processing">–</div><div class="stat-label">processing now</div></div>
+        <div class="stat"><div class="stat-num" id="stat-queued">–</div><div class="stat-label">queued</div></div>
+        <div class="stat"><div class="stat-num" id="stat-scheduled">–</div><div class="stat-label">scheduled</div></div>
+        <div class="stat"><div class="stat-num" id="stat-failed">–</div><div class="stat-label">failed</div></div>
+        <div class="stat"><div class="stat-num" id="stat-deleted">–</div><div class="stat-label">deleted</div></div>
+        <div class="stat"><div class="stat-num" id="stat-24h">–</div><div class="stat-label">published 24h</div></div>
+        <div class="stat"><div class="stat-num" id="stat-avg">–</div><div class="stat-label">avg publish</div></div>
+      </div>
+      <div id="uploaders" class="uploaders muted"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Reels</h2>
+          <div class="card-head-actions">
+            <select id="account-filter" class="account-filter" title="Filter by Instagram account"></select>
+            <span class="muted" id="reels-hint">auto-refreshes every 5s</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>status</th><th>uploader</th><th>account</th><th>caption</th><th>when</th><th>took</th><th>size</th><th></th></tr>
+            </thead>
+            <tbody id="reels-body"><tr><td colspan="8" class="muted">loading…</td></tr></tbody>
+          </table>
+        </div>
+        <div id="reels-error" class="error" hidden></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Live logs</h2>
+          <div class="log-head-actions">
+            <span class="muted" id="log-count"></span>
+            <button id="pause-btn" class="btn btn-ghost">Pause</button>
+          </div>
+        </div>
+        <div id="logs" class="logs"><div id="logs-placeholder" class="log-line muted">waiting for logs…</div></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

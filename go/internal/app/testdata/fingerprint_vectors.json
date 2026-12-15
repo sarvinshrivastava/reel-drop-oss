@@ -1,0 +1,291 @@
+[
+ {
+  "name": "plain",
+  "kind": "fingerprint",
+  "parts": [
+   "acct",
+   "Hello",
+   null,
+   null,
+   "reel.mp4",
+   "1048576",
+   null,
+   null,
+   true
+  ],
+  "json": "[\"acct\",\"Hello\",null,null,\"reel.mp4\",\"1048576\",null,null,true]",
+  "sha256": "d0ef26d8a38ff501052bd71f21bdcb0996e56aafed90bc125470f28a9e472afe"
+ },
+ {
+  "name": "html chars in caption",
+  "kind": "fingerprint",
+  "parts": [
+   "acct",
+   "Tom & Jerry <b>hi</b> > 1",
+   null,
+   null,
+   "reel.mp4",
+   "1048576",
+   null,
+   null,
+   true
+  ],
+  "json": "[\"acct\",\"Tom & Jerry <b>hi</b> > 1\",null,null,\"reel.mp4\",\"1048576\",null,null,true]",
+  "sha256": "a983ca4a777298343f8e6202878b30577277256fa009cac9de8666a12705d4e2"
+ },
+ {
+  "name": "presigned video_url",
+  "kind": "fingerprint",
+  "parts": [
+   "acct",
+   "Hello",
+   null,
+   "https://bucket.s3.amazonaws.com/v.mp4?X-Amz-Algorithm=AWS4&X-Amz-Signature=ab<c>&x=1",
+   "reel.mp4",
+   "chunked",
+   null,
+   null,
+   true
+  ],
+  "json": "[\"acct\",\"Hello\",null,\"https://bucket.s3.amazonaws.com/v.mp4?X-Amz-Algorithm=AWS4&X-Amz-Signature=ab<c>&x=1\",\"reel.mp4\",\"chunked\",null,null,true]",
+  "sha256": "7e5e852506f869233ee36a8dcec2d2a10d70f2faebade78dd1b606dd0755372d"
+ },
+ {
+  "name": "u2028 u2029 in caption",
+  "kind": "fingerprint",
+  "parts": [
+   "acct",
+   "line sep para",
+   null,
+   null,
+   "reel.mp4",
+   "1048576",
+   null,
+   null,
+   true
+  ],
+  "json": "[\"acct\",\"line sep para\",null,null,\"reel.mp4\",\"1048576\",null,null,true]",
+  "sha256": "be96859d11e4111b812e7391359aa439dd5edc1232de15126625e5f80ffd6922"
+ },
+ {
+  "name": "literal backslash-u2028 text",
+  "kind": "fingerprint",
+  "parts": [
+   "acct",
+   "literal \\u2028 text",
+   null,
+   null,
+   "reel.mp4",
+   "1048576",
+   null,
+   null,
+   true
+  ],
+  "json": "[\"acct\",\"literal \\\\u2028 text\",null,null,\"reel.mp4\",\"1048576\",null,null,true]",
+  "sha256": "c8f1ebf71170332a7bdf1d00121d7d2243d7b3d35fd74beb58ae7085ac001174"
+ },
+ {
+  "name": "emoji",
+  "kind": "fingerprint",
+  "parts": [
+   "acct",
+   "🎉 launch 😀👍🏽",
+   null,
+   null,
+   "reel.mp4",
+   "1048576",
+   null,
+   null,
+   true
+  ],
+  "json": "[\"acct\",\"🎉 launch 😀👍🏽\",null,null,\"reel.mp4\",\"1048576\",null,null,true]",
+  "sha256": "81816f43e97bd33e21f715ba2d73f590b0e80f19ba42ac0be1c71456706b4370"
+ },
+ {
+  "name": "devanagari",
+  "kind": "fingerprint",
+  "parts": [
+   "acct",
+   "नमस्ते दुनिया — योग",
+   null,
+   null,
+   "reel.mp4",
+   "1048576",
+   null,
+   null,
+   true
+  ],
+  "json": "[\"acct\",\"नमस्ते दुनिया — योग\",null,null,\"reel.mp4\",\"1048576\",null,null,true]",
+  "sha256": "cc5c4bafab5d44d9ea737a3ad4764598b8cebf43c94213ea95d837c6b831105d"
+ },
+ {
+  "name": "empty video_url",
+  "kind": "fingerprint",
+  "parts": [
+   "acct",
+   "Hello",
+   null,
+   "",
+   "reel.mp4",
+   "1048576",
+   null,
+   null,
+   true
+  ],
+  "json": "[\"acct\",\"Hello\",null,\"\",\"reel.mp4\",\"1048576\",null,null,true]",
+  "sha256": "65b8073bc8674a73c726b740067d61654daee1607800282cbeed2d7ae818b883"
+ },
+ {
+  "name": "fractional thumb",
+  "kind": "fingerprint",
+  "parts": [
+   "acct",
+   "Hello",
+   null,
+   null,
+   "reel.mp4",
+   "1048576",
+   1500.5,
+   null,
+   true
+  ],
+  "json": "[\"acct\",\"Hello\",null,null,\"reel.mp4\",\"1048576\",1500.5,null,true]",
+  "sha256": "9a626111f9cd40a92221fce8415d2f4778f921832cfb7c7a185f220bdd926fcd"
+ },
+ {
+  "name": "integer thumb",
+  "kind": "fingerprint",
+  "parts": [
+   "acct",
+   "Hello",
+   null,
+   null,
+   "reel.mp4",
+   "1048576",
+   1500,
+   null,
+   true
+  ],
+  "json": "[\"acct\",\"Hello\",null,null,\"reel.mp4\",\"1048576\",1500,null,true]",
+  "sha256": "a13dadb510ff9841413684d49f2b05318633a9991c48620a3db8b3a34975f071"
+ },
+ {
+  "name": "publish_at",
+  "kind": "fingerprint",
+  "parts": [
+   "acct",
+   "Hello",
+   1792661434540,
+   null,
+   "reel.mp4",
+   "1048576",
+   null,
+   null,
+   true
+  ],
+  "json": "[\"acct\",\"Hello\",1792661434540,null,\"reel.mp4\",\"1048576\",null,null,true]",
+  "sha256": "6daaeddac9ba224ea5072b4364c123fdef267e3d599bbb434ac03b3f438db0aa"
+ },
+ {
+  "name": "cover_url",
+  "kind": "fingerprint",
+  "parts": [
+   "acct",
+   "Hello",
+   null,
+   null,
+   "reel.mp4",
+   "1048576",
+   null,
+   "https://cdn.example.com/c.jpg?a=1&b=2",
+   true
+  ],
+  "json": "[\"acct\",\"Hello\",null,null,\"reel.mp4\",\"1048576\",null,\"https://cdn.example.com/c.jpg?a=1&b=2\",true]",
+  "sha256": "efebe64007c2e67feb5aa758a082134cb84f7c23b9c8a1bcc22dd691d315fe07"
+ },
+ {
+  "name": "share false",
+  "kind": "fingerprint",
+  "parts": [
+   "acct",
+   "Hello",
+   null,
+   null,
+   "reel.mp4",
+   "1048576",
+   null,
+   null,
+   false
+  ],
+  "json": "[\"acct\",\"Hello\",null,null,\"reel.mp4\",\"1048576\",null,null,false]",
+  "sha256": "6f3380efdf47ac542cd4dd4c6d4beb847055234c93b9d3070a9707063d6fd6c8"
+ },
+ {
+  "name": "quotes and control chars",
+  "kind": "fingerprint",
+  "parts": [
+   "acct",
+   "say \"hi\"\n\ttab\u0001\u001f",
+   null,
+   null,
+   "reel.mp4",
+   "1048576",
+   null,
+   null,
+   true
+  ],
+  "json": "[\"acct\",\"say \\\"hi\\\"\\n\\ttab\\u0001\\u001f\",null,null,\"reel.mp4\",\"1048576\",null,null,true]",
+  "sha256": "c49059b59cef62697d361d63f4ec2c4c56aa081b484596097f608f94723f15b8"
+ },
+ {
+  "name": "big thumb",
+  "kind": "fingerprint",
+  "parts": [
+   "acct",
+   "Hello",
+   null,
+   null,
+   "reel.mp4",
+   "1048576",
+   123456789012.25,
+   null,
+   true
+  ],
+  "json": "[\"acct\",\"Hello\",null,null,\"reel.mp4\",\"1048576\",123456789012.25,null,true]",
+  "sha256": "e005dc636117a602bcba6fd08e5550881afcae4f8163d3475b2be7f8b4d9f2dc"
+ },
+ {
+  "name": "cursor: no filters",
+  "kind": "cursor",
+  "parts": [
+   null,
+   null,
+   "*",
+   null,
+   null,
+   null
+  ],
+  "json": "[null,null,\"*\",null,null,null]",
+  "sha256": "524d0f9c717dfdc9"
+ },
+ {
+  "name": "cursor: agent scoped",
+  "kind": "cursor",
+  "parts": [
+   [
+    "published",
+    "scheduled"
+   ],
+   "acct",
+   null,
+   1792661434540,
+   null,
+   [
+    "acct",
+    "b&c<x>"
+   ]
+  ],
+  "json": "[[\"published\",\"scheduled\"],\"acct\",null,1792661434540,null,[\"acct\",\"b&c<x>\"]]",
+  "sha256": "9a648b260ea4119c"
+ }
+]

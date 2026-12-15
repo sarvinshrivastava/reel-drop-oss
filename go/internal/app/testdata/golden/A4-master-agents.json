@@ -1,0 +1,19 @@
+{
+ "status": 200,
+ "body": {
+  "accounts": [
+   {
+    "label": "Account A",
+    "slug": "acct-a"
+   },
+   {
+    "label": "Account B",
+    "slug": "acct-b"
+   }
+  ],
+  "accounts_available": true,
+  "agents": [],
+  "pending_import": [],
+  "store_available": true
+ }
+}

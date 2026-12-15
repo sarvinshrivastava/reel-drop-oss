@@ -1,0 +1,12 @@
+{
+ "status": 200,
+ "body": {
+  "claimed": 0,
+  "local_fallback_active": false,
+  "missed": 0,
+  "ok": true,
+  "queued_claimed": 0,
+  "resumed_missed": 0,
+  "revoked": 0
+ }
+}

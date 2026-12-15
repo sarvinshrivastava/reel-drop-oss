@@ -1,0 +1,33 @@
+{
+ "steps": [
+  {
+   "name": "no body",
+   "status": 400,
+   "body": {
+    "error": "No video: POST the file as the request body, or pass ?video_url="
+   }
+  },
+  {
+   "name": "publish_at without offset",
+   "status": 422,
+   "body": {
+    "error": "publish_at must include a timezone offset (e.g. \"2026-09-26T18:30:00Z\" or \"2026-09-26T18:30:00+05:30\"). Offset-less timestamps are ambiguous across servers and browsers."
+   }
+  },
+  {
+   "name": "publish_at epoch seconds",
+   "status": 400,
+   "body": {
+    "error": "publish_at is not a parseable date. Use ISO 8601 with a timezone offset, or epoch MILLISECONDS (13–15 digits — a 10-digit epoch-seconds value will not parse)."
+   }
+  },
+  {
+   "name": "list is empty",
+   "status": 200,
+   "body": {
+    "next_cursor": null,
+    "reels": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+services:
+  app:
+    build:
+      context: .
+      args:
+        GIT_SHA: ${GIT_SHA:-dev}
+    image: reel-drop:latest
+    container_name: ${SERVICE_NAME:-reel-drop}
+    restart: unless-stopped
+    ports:
+      # Loopback only. Put a TLS reverse proxy in front for the public URL (PUBLIC_BASE_URL):
+      # Docker publishes ports around host firewalls, so a 0.0.0.0 binding would expose bearer
+      # tokens over plain HTTP.
+      - "127.0.0.1:${APP_PORT:-3000}:3000"
+    environment:
+      - PORT=3000
+      - SERVICE_NAME=${SERVICE_NAME:-reel-drop}
+      - DATA_DIR=/data
+      # Required. The operator token (>= 8 characters) used to log into the dashboard and the
+      # console, where per-agent tokens are created.
+      - MASTER_TOKEN=${MASTER_TOKEN:?set MASTER_TOKEN (at least 8 characters)}
+      # Required to publish. The PUBLIC https URL Meta fetches uploaded videos from
+      # (<PUBLIC_BASE_URL>/v/<id>.mp4). localhost only works for trying the API without publishing.
+      - PUBLIC_BASE_URL=${PUBLIC_BASE_URL:-http://localhost:3000}
+      # Accounts and Instagram tokens live in one JSON file in ./secrets (see the README).
+      # Mount the DIRECTORY, not the file: rotated tokens are written back with a temp file + rename.
+      - SECRETS_BACKEND=file
+      - SECRETS_FILE=/secrets/secrets.json
+      - IG_API_VERSION=${IG_API_VERSION:-v23.0}
+      - MAX_UPLOAD_BYTES=${MAX_UPLOAD_BYTES:-314572800}
+      - FILE_RETENTION_HOURS=${FILE_RETENTION_HOURS:-24}
+      - REEL_DROP_TOKEN_AUTOREFRESH=${REEL_DROP_TOKEN_AUTOREFRESH:-on}
+      - IG_ACCOUNTS_CACHE_MS=${IG_ACCOUNTS_CACHE_MS:-60000}
+      - INSIGHTS_ENABLED=${INSIGHTS_ENABLED:-off}
+      - POLL_INTERVAL_MS=${POLL_INTERVAL_MS:-900000}
+      - IG_ACCOUNT_INSIGHTS=${IG_ACCOUNT_INSIGHTS:-off}
+      - COMMENTS_WRITES_PER_MIN=${COMMENTS_WRITES_PER_MIN:-30}
+      - COMMENTS_READS_PER_MIN=${COMMENTS_READS_PER_MIN:-120}
+      # Optional push notifications (ntfy). A topic on a public server is a credential.
+      - NTFY_BASE=${NTFY_BASE:-https://ntfy.sh}
+      - NTFY_TOPIC_OK=${NTFY_TOPIC_OK:-}
+      - NTFY_TOPIC_FAIL=${NTFY_TOPIC_FAIL:-}
+      - NTFY_AGENTS=${NTFY_AGENTS:-}
+      # Peers whose X-Forwarded-For / X-Real-IP headers are believed (your reverse proxy), comma list.
+      - TRUSTED_PROXY_IPS=${TRUSTED_PROXY_IPS:-}
+    volumes:
+      - reel-drop-data:/data
+      - ./secrets:/secrets
+    # Shutdown grace (8 s) plus exit; keep it under the stop timeout.
+    stop_grace_period: 15s
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/healthz"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  reel-drop-data:

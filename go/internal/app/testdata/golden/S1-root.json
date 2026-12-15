@@ -1,0 +1,11 @@
+{
+ "status": 200,
+ "body": "\u003c3841 bytes sha256:c0f85212fa2881baca6dad6bd50587ceb5f68ab8ad96a16b49428d6c9ff099f6\u003e",
+ "headers": {
+  "content-security-policy": "default-src 'self'; img-src 'self' data:; object-src 'none'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+  "content-type": "text/html;charset=utf-8",
+  "referrer-policy": "no-referrer",
+  "x-content-type-options": "nosniff",
+  "x-frame-options": "DENY"
+ }
+}

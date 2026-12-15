@@ -1,0 +1,12 @@
+internal/platform/jsfmt/instant.go:isoInstantRe  # compiled regex, read-only
+internal/platform/jsfmt/instant.go:tsOffsetRe  # compiled regex, read-only
+internal/platform/jsfmt/instant.go:legacyLayouts  # time layout table, read-only
+internal/platform/jsfmt/instant.go:epochMsRe  # compiled regex, read-only
+internal/platform/jsfmt/jsfmt.go:jsHexRe  # compiled regex, read-only
+internal/platform/jsfmt/jsfmt.go:jsOctRe  # compiled regex, read-only
+internal/platform/jsfmt/jsfmt.go:jsBinRe  # compiled regex, read-only
+internal/platform/jsfmt/number.go:jsDecimalRe  # compiled regex, read-only
+internal/platform/secure/ipnet.go:ipv6EntryRe  # compiled regex, read-only
+internal/platform/secure/ipnet.go:ipv4PartRe  # compiled regex, read-only
+internal/platform/secure/ipnet.go:LoopbackPeers  # matcher list built once at init, never mutated
+internal/platform/secure/redact.go:redactPatterns  # compiled regexes, read-only

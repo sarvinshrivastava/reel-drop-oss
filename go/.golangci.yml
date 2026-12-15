@@ -1,0 +1,40 @@
+version: "2"
+linters:
+  enable:
+    - bodyclose
+    - errorlint
+    - gosec
+    - noctx
+    - revive
+  settings:
+    gosec:
+      excludes:
+        - G104 # unhandled errors are covered by errcheck
+  exclusions:
+    rules:
+      - path: _test\.go
+        linters: [gosec, noctx]
+      # Config fields deliberately mirror the env var names (MASTER_TOKEN, POLL_INTERVAL_MS, ...),
+      # so config.X reads like the variable operators set. Declared only in config.go.
+      - path: internal/app/config\.go
+        linters: [revive]
+        text: "var-naming: don't use ALL_CAPS"
+      # Boot refusal texts are kept exactly as the original service wrote them ("Refusing to start: ..."); operators
+      # and runbooks grep them, so they keep their capital letter and punctuation.
+      - path: internal/app/config\.go
+        linters: [staticcheck]
+        text: "ST1005"
+      - path: internal/app/config\.go
+        linters: [revive]
+        text: "error-strings"
+      # Test helpers carry a slice prefix (tPlr/tHttp/tData/tIg) chosen to avoid collisions between
+      # the parallel fix slices; tHttp is kept verbatim rather than renamed to tHTTP.
+      - path: _test\.go
+        linters: [revive]
+        text: "var-naming: .*tHttp"
+      # Transitional API: Phase E moved code mechanically into these packages and exported what
+      # internal/app's shims alias. Doc comments arrive when the shims are replaced by injected
+      # structs (plan Phase E, remaining). internal/platform/* is NOT excluded and is documented.
+      - path: internal/(app|db|insightsdb|graph|vault|ntfy)/
+        linters: [revive]
+        text: "^(exported|unexported-return):"

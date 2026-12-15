@@ -1,0 +1,55 @@
+name: ci-go
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: go
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go/go.mod
+      - name: Build
+        run: go build ./...
+      - name: Lint
+        uses: golangci/golangci-lint-action@v8
+        with:
+          version: v2.14.0
+          working-directory: go
+      - name: Test (race detector)
+        run: go test -race ./...
+      - name: Vulnerability check
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.9.0 -test ./...
+      - name: mainDB is referenced only by the DB store
+        run: |
+          if grep -rnw --include='*.go' --exclude='*_test.go' 'mainDB' . | grep -vE '^(\./)?internal/db/'; then
+            echo "mainDB used outside the DB store" >&2
+            exit 1
+          fi
+      - name: No new package-level vars in platform packages
+        run: sh scripts/check-globals.sh
+      - name: openapi.json is fresh (generated from openapi.yaml, byte for byte)
+        run: |
+          go run ./scripts/genopenapi
+          git diff --exit-code -- internal/app/openapi.json
+      - name: The service binary does not link the YAML or JS-test dependencies
+        run: |
+          mods=$(go list -deps -f '{{with .Module}}{{.Path}}{{end}}' ./cmd/reeldrop)
+          if printf '%s\n' "$mods" | grep -Fxq -e go.yaml.in/yaml/v3 -e github.com/dop251/goja; then
+            echo "yaml or goja is linked into the service binary" >&2
+            exit 1
+          fi
+      - name: Image builds and ships ffprobe 8.1
+        working-directory: .
+        run: |
+          docker build -q -t reel-drop-ci .
+          docker run --rm --entrypoint ffprobe reel-drop-ci -version | head -1 | grep -E '^ffprobe version 8\.1\.'

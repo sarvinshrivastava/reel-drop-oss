@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reel Insights</title>
+  <link rel="stylesheet" href="/insights/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><text y=%2213%22 font-size=%2213%22>&#128202;</text></svg>">
+</head>
+<body>
+  <header>
+    <h1>Reel Insights</h1>
+    <div class="header-actions">
+      <span id="health" class="pill pill-muted">checking…</span>
+      <a class="btn btn-ghost" href="/docs/" target="_blank" rel="noopener noreferrer">API docs</a>
+      <button id="sweep-btn" class="btn btn-primary" hidden>Sweep now</button>
+      <button id="signout-btn" class="btn btn-ghost" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="auth-gate" hidden>
+      <div class="card narrow">
+        <h2>Master token</h2>
+        <p class="muted">Stored in this browser only, and sent as a bearer token. The dashboards need the master token; agent tokens are for the API.</p>
+        <form id="token-form">
+          <input id="token-input" type="password" placeholder="Master token" autocomplete="current-password" required>
+          <button class="btn btn-primary" type="submit">Continue</button>
+        </form>
+        <p id="token-error" class="error" hidden></p>
+      </div>
+    </section>
+
+    <section id="app" hidden>
+      <div id="vault-banner" class="banner" hidden>
+        Vault unreachable — accounts are served from the last-good cached
+        manifest until it is reachable again. <span id="vault-error"></span>
+      </div>
+
+      <div id="manifest-banner" class="banner" hidden>
+        IG accounts unavailable — insights sweeps and publishing are paused.
+        Fix the <code>reel-drop/REEL_DROP_IG_ACCOUNTS</code> value in the vault;
+        everything resumes on its own once it reads again. <span id="manifest-error"></span>
+      </div>
+
+      <div id="accounts"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Reels</h2>
+          <span class="muted">trend = last 24 samples (change-gated snapshots)</span>
+        </div>
+        <div id="media"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Account series</h2></div>
+        <div id="account-series"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Sweep status</h2></div>
+        <div id="sweep-status"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Recent sweeps</h2></div>
+        <div id="sweeps"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/insights/app.js"></script>
+</body>
+</html>

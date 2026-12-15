@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reel Drop Console</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/console/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><text y=%2213%22 font-size=%2213%22>&#128273;</text></svg>">
+</head>
+<body>
+  <header>
+    <h1>Reel Drop · Console</h1>
+    <div class="header-actions">
+      <a class="btn btn-ghost" href="/">Reels</a>
+      <a class="btn btn-ghost" href="/insights/">Insights</a>
+      <a class="btn btn-ghost" href="/docs/" target="_blank" rel="noopener noreferrer">API docs</a>
+      <button id="signout-btn" class="btn btn-ghost" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="auth-gate" hidden>
+      <div class="card narrow">
+        <h2>Master token</h2>
+        <p class="muted">The console manages agent tokens, so only the master token opens it. Stored in this browser only and shared with the Reels and Insights dashboards.</p>
+        <form id="token-form">
+          <input id="token-input" type="password" placeholder="Master token" autocomplete="current-password" required>
+          <button class="btn btn-primary" type="submit">Continue</button>
+        </form>
+        <p id="token-error" class="error" hidden></p>
+      </div>
+    </section>
+
+    <section id="app" hidden>
+      <h2 class="section-title">Overview</h2>
+      <div class="overview">
+        <a class="card overview-card" href="/">
+          <div class="card-head"><h3>Reels</h3><span class="muted">open dashboard →</span></div>
+          <div class="overview-stats" id="reels-stats"><span class="muted">loading…</span></div>
+        </a>
+        <a class="card overview-card" href="/insights/">
+          <div class="card-head"><h3>Insights</h3><span class="muted">open dashboard →</span></div>
+          <div class="overview-stats" id="insights-stats"><span class="muted">loading…</span></div>
+        </a>
+        <div class="card">
+          <div class="card-head"><h3>Storage</h3><span class="muted" id="storage-shed"></span></div>
+          <div class="storage-meters" id="storage-stats"><span class="muted">loading…</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Agent tokens</h2>
+          <span id="accounts-note" class="muted"></span>
+        </div>
+
+        <div id="secret-box" class="secret-box" hidden>
+          <p><strong id="secret-title">New token</strong> — store it now; it won't be shown again.</p>
+          <div class="secret-row">
+            <code id="secret-value"></code>
+            <button id="secret-copy" class="btn btn-ghost" type="button">Copy</button>
+            <button id="secret-prompt" class="btn btn-ghost" type="button">Agent prompt with this token</button>
+            <button id="secret-dismiss" class="btn btn-ghost" type="button">Done</button>
+          </div>
+        </div>
+
+        <div id="prompt-box" class="prompt-box" hidden>
+          <div class="card-head">
+            <h3 id="prompt-title">Agent prompt</h3>
+            <div class="edit-actions">
+              <button id="prompt-copy" class="btn btn-primary" type="button">Copy</button>
+              <button id="prompt-close" class="btn btn-ghost" type="button">Close</button>
+            </div>
+          </div>
+          <p id="prompt-note" class="muted"></p>
+          <textarea id="prompt-text" readonly rows="16" aria-label="Agent prompt"></textarea>
+        </div>
+
+        <form id="create-form" class="create-form">
+          <input id="create-label" aria-label="Token label" placeholder="label (e.g. agent-2)" maxlength="64" required>
+          <div id="create-scopes" class="scope-list"></div>
+          <button class="btn btn-primary" type="submit">Create token</button>
+        </form>
+        <p id="create-error" class="error" hidden></p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Label</th><th>Accounts</th><th>Last used</th><th>Created</th><th>Status</th><th></th></tr>
+            </thead>
+            <tbody id="agents-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/console/app.js"></script>
+</body>
+</html>

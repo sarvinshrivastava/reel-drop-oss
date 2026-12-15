@@ -1,0 +1,28 @@
+{
+ "steps": [
+  {
+   "name": "declared length over the cap",
+   "status": 413,
+   "body": {
+    "error": "Video exceeds the 1MB upload limit (Meta's reel limit is 300MB)."
+   }
+  },
+  {
+   "name": "chunked body over the cap",
+   "status": 413,
+   "body": {
+    "error": "Video is 1.0MB; the upload limit is 1MB."
+   }
+  },
+  {
+   "name": "declared length over cap + 32MB",
+   "status": 413,
+   "body": ""
+  },
+  {
+   "name": "chunked body over cap + 32MB",
+   "status": 413,
+   "body": ""
+  }
+ ]
+}

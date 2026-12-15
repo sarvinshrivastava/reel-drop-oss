@@ -1,0 +1,57 @@
+/* Console additions on top of /style.css (same tokens). */
+.section-title { margin: 4px 0 12px; }
+.overview { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 20px; }
+.overview-card { display: block; color: inherit; text-decoration: none; }
+.overview-card:hover, .overview-card:focus-visible { border-color: var(--accent); }
+.overview .card { margin-bottom: 0; }
+.overview .card h3 { font-size: 15px; margin: 0; }
+.overview-stats { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
+.overview-stats .stat-num { font-size: 20px; }
+.storage-meters { display: grid; gap: 10px; margin-top: 8px; }
+.meter-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; font-size: 13px; }
+.meter-note { font-size: 13px; }
+.meter-head .muted { white-space: nowrap; margin-left: auto; font-variant-numeric: tabular-nums; }
+/* Native <progress> with its appearance off: the track and fill come from
+   the tokens on every engine (the page is dark-only, no color-scheme). */
+.meter {
+  appearance: none; -webkit-appearance: none;
+  display: block; width: 100%; height: 8px; margin-top: 4px;
+  border: 0; border-radius: 999px; overflow: hidden;
+  background: var(--card-edge);
+  --meter-fill: var(--ok);
+}
+.meter::-webkit-progress-bar { background: var(--card-edge); border-radius: 999px; }
+.meter::-webkit-progress-value { background: var(--meter-fill); border-radius: 999px; }
+.meter::-moz-progress-bar { background: var(--meter-fill); border-radius: 999px; }
+.meter.high { --meter-fill: var(--warn); }
+.meter.full { --meter-fill: var(--err); }
+
+.create-form { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 12px 0; }
+.create-form > input {
+  flex: 1 1 180px; min-width: 0; padding: 8px 10px; border-radius: 8px;
+  border: 1px solid var(--card-edge); background: var(--bg); color: var(--text); font: inherit;
+}
+.scope-list { display: flex; flex-wrap: wrap; gap: 10px; }
+.scope-list label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+.scope-warn { color: var(--warn); font-size: 13px; margin: 6px 0 0; }
+
+.secret-box {
+  border: 1px solid var(--warn); border-radius: 10px; padding: 10px 12px; margin: 8px 0 12px;
+  background: color-mix(in srgb, var(--warn) 10%, var(--card));
+}
+.secret-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.secret-row code { font-family: var(--mono); font-size: 13px; word-break: break-all; flex: 1 1 240px; min-width: 0; }
+
+.status-revoked { color: var(--err); }
+.status-active { color: var(--ok); }
+.badge-acct.missing { color: var(--warn); }
+.edit-actions { display: flex; gap: 8px; margin-top: 8px; }
+.edit-row td { background: color-mix(in srgb, var(--accent) 6%, var(--card)); }
+
+.prompt-box { border: 1px solid var(--card-edge); border-radius: 10px; padding: 10px 12px; margin: 8px 0 12px; }
+.prompt-box h3 { font-size: 15px; margin: 0; }
+.prompt-box textarea {
+  width: 100%; min-height: 220px; resize: vertical; padding: 8px 10px; border-radius: 8px;
+  border: 1px solid var(--card-edge); background: var(--bg); color: var(--text);
+  font: 12.5px/1.45 var(--mono);
+}

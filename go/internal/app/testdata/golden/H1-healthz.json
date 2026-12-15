@@ -1,0 +1,14 @@
+{
+ "status": 200,
+ "body": {
+  "ig_accounts": [
+   "accounts",
+   "default_account",
+   "mode",
+   "source"
+  ],
+  "service": "reel-drop",
+  "status": "ok",
+  "time": "\u003cvolatile\u003e"
+ }
+}
